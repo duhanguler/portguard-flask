@@ -1,64 +1,61 @@
 # PortGuard
 
-PortGuard, IP ve port'ların durumunu gerçek zamanlı takip eden, kullanıcı girişli, grafik arayüzlü ve Telegram bildirim destekli bir Flask uygulamasıdır.
+Belirlenen IP ve portların erişilebilirliğini periyodik olarak kontrol eden, sonuçları SQLite veritabanına kaydeden ve kapalı portlarda Telegram bildirimi gönderen Flask uygulaması.
 
 ## Özellikler
 
-- Gerçek zamanlı port kontrolü
-- Kullanıcı giriş sistemi (SQLite)
-- Uptime yüzdesi için grafik (Chart.js)
-- Modern Bootstrap arayüz
-- Telegram bot ile kapalı port bildirimi
-- Docker ve docker-compose desteği
+- 10 saniye aralıklarla TCP port kontrolü
+- SQLite tabanlı kullanıcı girişi ve durum kaydı (`logs.db`)
+- Chart.js ile uptime grafiği
+- Kapalı port tespitinde Telegram bot bildirimi
+- Docker ve Docker Compose desteği
 
 ## Kurulum
 
-1. Depoyu klonlayın:
-   git clone https://github.com/kullanici-adi/portguard.git
-   cd portguard
+1. Repoyu klonlayın ve bağımlılıkları kurun:
 
-2. Bağımlılıkları yükleyin:
-   pip install -r requirements.txt
+```bash
+git clone https://github.com/duhanguler/portguard-flask.git
+cd portguard-flask
+pip install -r requirements.txt
+```
 
-3. config.json dosyasını düzenleyin:
-{
-  "targets": [
-    {"ip": "1.1.1.1", "port": 80},
-    {"ip": "8.8.8.8", "port": 53}
-  ],
-  "telegram": {
-    "token": "BOT_TOKENINIZ",
-    "chat_id": "CHAT_ID"
+2. İzlenecek hedefleri `config.json` dosyasında tanımlayın:
+
+```json
+[
+  {
+    "ip": "8.8.8.8",
+    "ports": [53, 443]
+  },
+  {
+    "ip": "1.1.1.1",
+    "ports": [80, 443]
   }
-}
+]
+```
+
+3. Telegram bildirimleri için `app.py` içindeki `TELEGRAM_BOT_TOKEN` ve `TELEGRAM_CHAT_ID` değerlerini kendi bot bilgilerinizle güncelleyin.
 
 4. Uygulamayı başlatın:
-   python app.py
 
-## Docker ile Çalıştırmak için
+```bash
+python app.py
+```
 
-1. Docker Compose başlatın:
-   docker-compose up --build -d
+## Docker ile Çalıştırma
 
-2. Uygulamaya erişin:
-   http://localhost:5000
+```bash
+docker compose -f Docker-compose.yml up --build -d
+```
 
-## Kullanıcı Bilgileri
+Uygulama `http://localhost:5000` adresinde açılır.
 
-Varsayılan kullanıcı adı: admin  
-Varsayılan şifre: admin
+## Varsayılan Giriş Bilgileri
 
-## Dosya Yapısı
-
-- app.py
-- config.json
-- logs.db
-- requirements.txt
-- Dockerfile
-- docker-compose.yml
-- templates/
-- static/
+- Kullanıcı adı: `admin`
+- Şifre: `admin`
 
 ## Lisans
 
-MIT
+[MIT](LICENSE)
